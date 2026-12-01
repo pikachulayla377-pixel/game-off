@@ -68,6 +68,7 @@ export const SLUGS = [
 export const CUSTOM_GAME_IMAGES = {
   "mobile-legends114": "/assets/games/mobile-legends114.jpg",
   "mobile-legends-philippines888": "/assets/games/mobile-legends-philippines888.jpg",
+  "weeklymonthly-bundle646": "/assets/games/weeklymonthly-bundle646.jpg",
   "mobile-legends-exclusive952": "https://res.cloudinary.com/dtnu1hlq9/image/upload/q_auto/f_auto/v1779959176/exclusive-mlbb_jqidjv.png",
   "mlbbglobal202": "https://res.cloudinary.com/dtnu1hlq9/image/upload/q_auto/f_auto/v1779967576/global_fxfx6d.png",
   "mlbbbr178": "https://res.cloudinary.com/dtnu1hlq9/image/upload/q_auto/f_auto/v1779962974/brazil-mlbb_rcjsfy.png",
