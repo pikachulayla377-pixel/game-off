@@ -16,7 +16,15 @@ import {
    HELPERS
    =============================== */
 
-const getAllGames = async () => {
+const resolveImageUrl = (req, imagePath) => {
+  if (!imagePath || imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    return imagePath;
+  }
+  const normalizedPath = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
+  return `${req.protocol}://${req.get("host")}${normalizedPath}`;
+};
+
+const getAllGames = async (req) => {
   const games = await Game.find({
     gameSlug: { $in: SLUGS },
   }).lean();
@@ -24,7 +32,7 @@ const getAllGames = async () => {
   return games.map((game) => {
     if (game.gameSlug && CUSTOM_GAME_IMAGES[game.gameSlug]) {
       if (!game.gameImageId) game.gameImageId = {};
-      game.gameImageId.image = CUSTOM_GAME_IMAGES[game.gameSlug];
+      game.gameImageId.image = resolveImageUrl(req, CUSTOM_GAME_IMAGES[game.gameSlug]);
     }
     return game;
   });
@@ -72,7 +80,7 @@ const filterDuplicateItems = (items) => {
    =============================== */
 router.get("/game", async (req, res) => {
   try {
-    const games = await getAllGames();
+    const games = await getAllGames(req);
 
     res.json({
       success: true,
@@ -95,7 +103,7 @@ router.get("/game", async (req, res) => {
    =============================== */
 router.get("/games/list", async (req, res) => {
   try {
-    const games = await getAllGames();
+    const games = await getAllGames(req);
 
     const slimGames = games
       .filter((g) => g.gameAvailablity === true)
@@ -140,7 +148,7 @@ router.get("/game/:slug", async (req, res) => {
 
     if (CUSTOM_GAME_IMAGES[slug]) {
       if (!gameData.gameImageId) gameData.gameImageId = {};
-      gameData.gameImageId.image = CUSTOM_GAME_IMAGES[slug];
+      gameData.gameImageId.image = resolveImageUrl(req, CUSTOM_GAME_IMAGES[slug]);
     }
 
     if (Array.isArray(gameData.itemId)) {
@@ -151,12 +159,12 @@ router.get("/game/:slug", async (req, res) => {
         // If there's a specific custom item image, use it for all items
         if (CUSTOM_ITEM_IMAGES[slug]) {
           if (!updated.itemImageId) updated.itemImageId = {};
-          updated.itemImageId.image = CUSTOM_ITEM_IMAGES[slug];
+          updated.itemImageId.image = resolveImageUrl(req, CUSTOM_ITEM_IMAGES[slug]);
         } 
         // Otherwise fallback to custom game image if present
         else if (CUSTOM_GAME_IMAGES[slug]) {
           if (!updated.itemImageId) updated.itemImageId = {};
-          updated.itemImageId.image = CUSTOM_GAME_IMAGES[slug];
+          updated.itemImageId.image = resolveImageUrl(req, CUSTOM_GAME_IMAGES[slug]);
         }
         
         return updated;
@@ -205,9 +213,9 @@ router.get("/games/:slug/items", async (req, res) => {
 
       let itemImageId = item.itemImageId;
       if (CUSTOM_ITEM_IMAGES[slug]) {
-        itemImageId = { image: CUSTOM_ITEM_IMAGES[slug] };
+        itemImageId = { image: resolveImageUrl(req, CUSTOM_ITEM_IMAGES[slug]) };
       } else if (CUSTOM_GAME_IMAGES[slug]) {
-        itemImageId = { image: CUSTOM_GAME_IMAGES[slug] };
+        itemImageId = { image: resolveImageUrl(req, CUSTOM_GAME_IMAGES[slug]) };
       }
 
       return {
