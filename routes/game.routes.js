@@ -160,11 +160,6 @@ router.get("/game/:slug", async (req, res) => {
         if (CUSTOM_ITEM_IMAGES[slug]) {
           if (!updated.itemImageId) updated.itemImageId = {};
           updated.itemImageId.image = resolveImageUrl(req, CUSTOM_ITEM_IMAGES[slug]);
-        } 
-        // Otherwise fallback to custom game image if present
-        else if (CUSTOM_GAME_IMAGES[slug]) {
-          if (!updated.itemImageId) updated.itemImageId = {};
-          updated.itemImageId.image = resolveImageUrl(req, CUSTOM_GAME_IMAGES[slug]);
         }
         
         return updated;
@@ -214,8 +209,6 @@ router.get("/games/:slug/items", async (req, res) => {
       let itemImageId = item.itemImageId;
       if (CUSTOM_ITEM_IMAGES[slug]) {
         itemImageId = { image: resolveImageUrl(req, CUSTOM_ITEM_IMAGES[slug]) };
-      } else if (CUSTOM_GAME_IMAGES[slug]) {
-        itemImageId = { image: resolveImageUrl(req, CUSTOM_GAME_IMAGES[slug]) };
       }
 
       return {
