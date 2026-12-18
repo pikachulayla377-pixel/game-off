@@ -19,7 +19,6 @@ export const SLUGS = [
   "mlbb-russia46",
   "mlbbglobal202",
   "mlbbtr112",
-
   "mobile-legends-exclusive952",
   "mobile-legends-philippines888", //philipins
   "value-pass-ml838",
@@ -37,28 +36,14 @@ export const SLUGS = [
   "8ballpool498",
   "asphalt9877",
   "roblox-username857",
-  // "freefireglobal368",
-  // "garenaundawn179",
-  // "bloodstrike746",
-  // "likee349",
-  // "bigo339",
-  // "kingshot148",
-  // "aoem436",
-  // "starmaker908",
-  // "mla504",
-  // "fifafutcoinsconsole532",
-  // "codmsgmy218",
-  // "farlight84859",
-  // "sololeveling60",
-  // "rsm624", 
+  "freefireglobal368",
 
-  // roblox
-  // "roblox7" ,
 
   // Bundles & Battle Royales
   "weeklymonthly-bundle646",
+
   // pubg bgmi
-  "bgmi226",
+  "bgmi629",
   "pubg-mobile138",
   "mlbbindia929"
 ];
